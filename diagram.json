@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "Generado para Proyecto Incendio",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 269.4, "left": -163.8, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "galleta2", "top": 25.8, "left": -93.2, "attrs": {} },
+    {
+      "type": "wokwi-flame-sensor",
+      "id": "sensor_fuego",
+      "top": 292.6,
+      "left": 165.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alerta",
+      "top": 121.2,
+      "left": -44.2,
+      "attrs": { "color": "red", "flip": "" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistencia1",
+      "top": 167.15,
+      "left": -19.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "sensor_fuego:AO", "uno:A0", "blue", [ "v50", "h-400" ] ],
+    [ "led_alerta:A", "uno:13", "keycolor", [ "v115.2" ] ],
+    [ "resistencia1:2", "galleta2:gnd.10", "black", [ "v0" ] ],
+    [ "uno:GND.1", "galleta2:5b.j", "black", [ "v0" ] ],
+    [ "led_alerta:A", "galleta2:6b.h", "", [ "$bb" ] ],
+    [ "led_alerta:C", "galleta2:5b.h", "", [ "$bb" ] ],
+    [ "resistencia1:1", "galleta2:6b.i", "", [ "$bb" ] ],
+    [ "resistencia1:2", "galleta2:12b.i", "", [ "$bb" ] ],
+    [ "uno:11", "galleta2:12b.j", "red", [ "h58.2", "v-96" ] ],
+    [ "uno:2", "sensor_fuego:VCC", "yellow", [ "h119.3", "h172.8" ] ],
+    [ "uno:5V", "sensor_fuego:GND", "red", [ "v38.3", "h397.4", "v-182.3" ] ],
+    [ "uno:GND.2", "sensor_fuego:DOUT", "black", [ "v19.1", "h368.7", "v-153.4" ] ]
+  ],
+  "dependencies": {}
+}
